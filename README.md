@@ -1,4 +1,6 @@
-# Brassyn III
+# Brassyn_III
+
+> **Now part of the unified [Project:Brassyn](https://github.com/James-HoneyBadger/Project_Brassyn) repository.** See [current Brassyn_III source and documentation](https://github.com/James-HoneyBadger/Project_Brassyn/tree/main/implementations/Brassyn_III). This repository preserves the original release downloads, source history and checksums.
 
 **Windows 2000 Professional on a Raspberry Pi Zero 2 W — no Linux host.**
 
@@ -42,7 +44,7 @@ This is an experimental hobby project, not a production operating system or a su
 
 The Git repository is the source snapshot of the P10 engineering baseline; a separate downloadable firmware-and-source developer preview is available. It includes firmware, integration patches, synthetic guest probes and build/test scripts. The Git source tree does **not** contain Windows installation media, Windows binaries, product keys, private guest disks, BIOS or firmware binaries. A separate release provides the redistributable emulator and original diagnostic only. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
 
-**[Download the 0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview).** It includes the exact qualified ARM64 firmware, open-source BIOS, boot configuration, original synthetic HID test disk, setup instructions, corresponding-source archive and checksums. The Raspberry Pi DTB is fetched from the pinned official source by the setup helper. No Microsoft guest is included. The release ZIP and corresponding-source archive were downloaded from GitHub and checksum-verified. The overall release kit has not been physically retested and an independent clean-room build remains unqualified. Start with the [online installation guide](docs/INSTALL.md), or the included `INSTALL.md`.
+**[Download the 0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn_III/releases/tag/v0.1.0-preview).** It includes the exact qualified ARM64 firmware, open-source BIOS, boot configuration, original synthetic HID test disk, setup instructions, corresponding-source archive and checksums. The Raspberry Pi DTB is fetched from the pinned official source by the setup helper. No Microsoft guest is included. The release ZIP and corresponding-source archive were downloaded from GitHub and checksum-verified. The overall release kit has not been physically retested and an independent clean-room build remains unqualified. Start with the [online installation guide](docs/INSTALL.md), or the included `INSTALL.md`.
 
 ## Credits
 
@@ -53,14 +55,3 @@ Brassyn III project-owned source is licensed GPL-3.0-or-later. Upstream componen
 *Obsolescence is an opinion.*
 
 — James / Honey Badger Universe
-
-## The Brassyn family
-
-| Project | Hardware / environment | Download |
-| --- | --- | --- |
-| [Brassyn I / SP7](https://github.com/James-HoneyBadger/Project_Brassyn) | Windows 2000 x86 compatibility and offline programming toolkit, qualified in QEMU/KVM | [SP7 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
-| [Brassyn Sr](https://github.com/James-HoneyBadger/Brassyn-Sr) | Native Windows 2000 on the first-generation Apple TV; two-OS integration remains experimental | [Apple TV source preview](https://github.com/James-HoneyBadger/Brassyn-Sr/releases/tag/v0.1.0-preview) |
-| [Brassyn Jr](https://github.com/James-HoneyBadger/Brassyn-Jr) | Windows 3.1 on the ESP32 TTGO VGA32 v1.4 | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview) |
-| [Brassyn III](https://github.com/James-HoneyBadger/Brassyn-III) | Windows 2000 x86 guest on Pi Zero 2 W bare-metal ARM64 firmware | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview) |
-
-All projects are independent historical computing research. Bring your own licensed guest operating system and read the platform-specific setup and qualification notes before use.
