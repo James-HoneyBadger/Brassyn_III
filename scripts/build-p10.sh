@@ -2,7 +2,7 @@
 set -euo pipefail
 export LC_ALL=C
 src=$(cd "$(dirname "$0")/.." && pwd)
-for tool in git python3 make patch curl clang shasum aarch64-elf-{gcc,g++,ld,objcopy,readelf} i686-elf-{gcc,cpp,ld,objcopy}; do
+for tool in git python3 make patch curl clang shasum aarch64-elf-{gcc,g++,ld,objcopy,readelf,ar} i686-elf-{gcc,cpp,ld,objcopy}; do
     command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
 done
 cd "${TMPDIR:-/tmp}"
@@ -25,6 +25,17 @@ fetch nl/newlib mirror/newlib-cygwin 26f7004bf73c421c3fd5e5a6ccf470d05337b435
         --disable-sim --disable-werror \
         'CFLAGS_FOR_TARGET=-O2 -std=gnu17 -ffunction-sections -fdata-sections'
     make -j8 all-target-newlib
+    # Match the linked Newlib members in the P10 reference map. Filesystem
+    # traversal order differs between APFS and ext4 and changes link layout.
+    cd aarch64-elf/newlib
+    aarch64-elf-ar m libm.a \
+        libm_a-{e_rem_pio2,w_atan2,exp_data,math_err,log,log_data}.o \
+        libm_a-{k_rem_pio2,k_cos,k_sin,k_tan,e_atan2,pow,pow_log_data}.o \
+        libm_a-{w_sqrt,s_atan,s_cos,s_frexp,s_sin,s_tan,e_sqrt}.o \
+        libm_a-{s_ceil,s_fabs,s_floor,s_nearbyint,s_trunc,sf_nearbyint,s_copysign,s_scalbn}.o
+    aarch64-elf-ar m libc.a \
+        libc_a-{abs,atol,freer,mallocr,mlock,strtol,fclose,fflush,stdio,findfp,fwalk}.o \
+        libc_a-{gmtime_r,closer,reent,impure,lseekr,readr,sbrkr,writer,syswrite,ctype_}.o
 )
 fetch circle rsta2/circle 20bc3101116de089a9a6deb6d5d909725cbf26be
 fetch tiny hchunhui/tiny386 10003c36b948662e5851cff5ca448aaeea78c207

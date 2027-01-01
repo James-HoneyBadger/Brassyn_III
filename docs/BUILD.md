@@ -44,6 +44,11 @@ change the bytes. For comparison use macOS with both cross GCCs at 16.1.0.
 On failure inspect the printed workspace and log before retrying.
 Each retry creates a separate workspace.
 
+P10 uses GNU aarch64-elf-ar to put the linked Newlib objects in the
+reference order before linking. The original archive order varied by
+filesystem. When changing Newlib or the linked objects, review both lists
+against the reference kernel8.map and repeat the kernel digest check.
+
 ## Manual P10 firmware build
 
 P10 uses the P4 firmware source and applies later Tiny386 patches. Prepare a Circle ARM64 Pi 3/Zero 2 W tree at the pinned revision (with the P3 SDHCI, SD, FatFs and filesystem libraries built), a Newlib cross-build with its source in `newlib/` and outputs in `build/aarch64-elf/newlib/`, and the pinned Tiny386 source. Inspect the scripts and Makefiles for exact expectations.
