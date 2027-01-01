@@ -40,9 +40,9 @@ This is an experimental hobby project, not a production operating system or a su
 
 ## Source and distribution
 
-This is a source-only publication of the P10 engineering baseline. It includes firmware, integration patches, synthetic guest probes and build/test scripts. It does **not** contain Windows installation media, Windows binaries, product keys, guest disk images, BIOS or firmware binaries, or ready-to-flash images. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
+This is a source-only publication of the P10 engineering baseline. It includes firmware, integration patches, synthetic guest probes and build/test scripts. The Git source tree does **not** contain Windows installation media, Windows binaries, product keys, private guest disks, BIOS or firmware binaries. A separate release provides the redistributable emulator and original diagnostic only. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
 
-There is not yet a downloadable release. The public build recipe is still being made easier to reproduce outside the original development environment.
+**[Download the 0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview).** It includes the exact qualified ARM64 firmware, open-source BIOS, boot configuration, original synthetic HID test disk, setup instructions, corresponding-source archive and checksums. The Raspberry Pi DTB is fetched from the pinned official source by the setup helper. No Microsoft guest is included. The release kit as a whole and independent clean-room builds remain to be qualified.
 
 ## Credits
 
