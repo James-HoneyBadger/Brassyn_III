@@ -1,0 +1,55 @@
+# Brassyn III
+
+**Windows 2000 Professional on a Raspberry Pi Zero 2 W — no Linux host.**
+
+Brassyn III is a standalone, bare-metal ARM64 firmware that emulates an x86 PC locally on the Raspberry Pi Zero 2 W. On January 1, 2027, it booted Windows 2000 Professional to the Explorer desktop, accepted physical mouse input, opened Windows Explorer and ran FreeCell. Multiple cards were successfully moved during gameplay.
+
+![Windows 2000 FreeCell running on a physical Raspberry Pi Zero 2 W](docs/images/freecell-on-pi-zero-2-w.jpg)
+
+## What is it?
+
+The Raspberry Pi starts directly in Brassyn III firmware using the Circle bare-metal framework. An adapted Tiny386 interpreter and PC device models execute an x86 guest with SeaBIOS, VGA display, emulated IDE storage and PS/2 input bridged from USB HID. The guest disk is stored locally on the SD card. Windows is an **x86 guest**, not an ARM port or native ARM executable.
+
+No Raspberry Pi OS, Linux host, remote desktop or host PC is required at runtime. QEMU hardware proxies and x86 references were used during development and qualification, but QEMU is not running on the physical device.
+
+## Hardware and software
+
+| Component | Implementation |
+|---|---|
+| Physical host | Raspberry Pi Zero 2 W, Cortex-A53, 512 MiB RAM |
+| Native firmware | ARM64 / Circle |
+| Guest CPU | Tiny386 x86 interpreter, with integration patches |
+| PC BIOS / VGA BIOS | SeaBIOS, built with Tiny386's upstream patch and config |
+| Guest RAM | 128 MiB in the qualified configuration |
+| Display | HDMI host framebuffer, emulated VGA guest |
+| Storage | SD/FAT32-backed virtual IDE disk, raw or custom sparse container |
+| Input | USB HID to emulated PS/2 keyboard/mouse |
+| Guest | Owner-provided Windows 2000 Professional installation |
+
+## Status — January 1, 2027
+
+- Physical NT boot, graphical logon, Explorer desktop, Start menu and folder navigation: demonstrated.
+- Physical mouse movement, menu interaction and FreeCell card moves: demonstrated.
+- Keyboard and mouse through a USB hub: synthetic proxy qualification; physical combined HID testing remains pending.
+- Initial boot and hardware detection are very slow. An invalid system time warning remains to be investigated.
+- Stable reboot/shutdown, disk durability, comprehensive device coverage, sound, networking and performance tuning remain to be qualified.
+
+This is an experimental hobby project, not a production operating system or a supported modern Internet workstation.
+
+[Physical qualification record](docs/QUALIFICATION.md) · [Build notes](docs/BUILD.md) · [Roadmap](docs/ROADMAP.md) · [Upstream credits](docs/UPSTREAM.md)
+
+## Source and distribution
+
+This is a source-only publication of the P10 engineering baseline. It includes firmware, integration patches, synthetic guest probes and build/test scripts. It does **not** contain Windows installation media, Windows binaries, product keys, guest disk images, BIOS or firmware binaries, or ready-to-flash images. Supply your own lawfully obtained guest installation and build dependencies; use separate, disposable test media.
+
+There is not yet a downloadable release. The public build recipe is still being made easier to reproduce outside the original development environment.
+
+## Credits
+
+Brassyn III builds on the excellent upstream work of Circle by René Stange and contributors, Tiny386 by Chunhui He, SeaBIOS contributors, Newlib, FatFs and Raspberry Pi firmware. The integration and qualification were performed with AI assistance. See [upstream revisions and license details](docs/UPSTREAM.md).
+
+Brassyn III project-owned source is licensed GPL-3.0-or-later. Upstream components retain their respective licenses. Windows and Windows 2000 are Microsoft products; this independent project is not affiliated with Microsoft or Raspberry Pi.
+
+*Obsolescence is an opinion.*
+
+— James / Honey Badger Universe
