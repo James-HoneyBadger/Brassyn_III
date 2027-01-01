@@ -1,6 +1,6 @@
 # Engineering build notes
 
-The repository publishes source and the engineering scripts used to develop P0–P10. The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview) includes the physically demonstrated P10 firmware, redistributable BIOS and boot components, a synthetic disk, and the separate corresponding-source archive. For the ready-made kit, follow the [installation guide](INSTALL.md). This document describes a source rebuild, not a requirement for trying the preview. The existing build scripts require pinned dependencies; the original full P10 dependency preparation and packaging sequence is not yet a one-command clean-room build.
+The repository publishes source and the engineering scripts used to develop P0–P10. The [0.1.0 developer preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview) includes the physically demonstrated P10 firmware, redistributable BIOS and boot components, a synthetic disk, and the separate corresponding-source archive. For the ready-made kit, follow the [installation guide](INSTALL.md). This document describes a source rebuild, not a requirement for trying the preview.
 
 ## Requirements
 
@@ -15,7 +15,36 @@ export HB_JOB_DIR="$(mktemp -d)"
 bash scripts/build-probe.sh
 ```
 
-## P10 firmware build entry point
+## One-command P10 rebuild
+
+Install the tools above, including a host C/C++ compiler, i686-elf GCC/binutils,
+curl, patch and shasum. Use a networked host with a writable temporary
+directory without spaces. From the source root run
+
+```sh
+bash scripts/build-p10.sh
+```
+
+The script prints a fresh workspace under TMPDIR (default /tmp). Set TMPDIR
+to an existing persistent directory to retain the build across reboots.
+It fetches the five revisions in UPSTREAM.md, builds Newlib and Circle,
+runs the P4 firmware and BIOS scripts, and checks the Pi downloads against
+scripts/p10-boot.sha256. The BIOS build uses a fixed version label to omit
+the hostname and timestamp. Direct P4 builds keep their historical behavior.
+
+Only a successful run creates output/. It contains boot files, ROMs,
+configuration, notices and SHA256SUMS. Run `shasum -a 256 -c SHA256SUMS`
+inside output/ to recheck it. Supply your own DOSDISK.IMG separately.
+The script never writes an SD card or packages a release.
+
+The kernel must match QUALIFICATION.md exactly. The ROM checks enforce
+131072 and 39936 bytes respectively. Their hashes describe this build,
+with no claim of preview ROM identity. Toolchains are external and can
+change the bytes. For comparison use macOS with both cross GCCs at 16.1.0.
+On failure inspect the printed workspace and log before retrying.
+Each retry creates a separate workspace.
+
+## Manual P10 firmware build
 
 P10 uses the P4 firmware source and applies later Tiny386 patches. Prepare a Circle ARM64 Pi 3/Zero 2 W tree at the pinned revision (with the P3 SDHCI, SD, FatFs and filesystem libraries built), a Newlib cross-build with its source in `newlib/` and outputs in `build/aarch64-elf/newlib/`, and the pinned Tiny386 source. Inspect the scripts and Makefiles for exact expectations.
 
